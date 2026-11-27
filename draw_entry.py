@@ -9,6 +9,9 @@ ticker strip along the bottom.
 
 Stories were checked on the evening of 26 November 2026 (JST) across
 several outlets; see news-brief-20261126-verified.md for sources.
+Morning re-check on 27 November (JST) added the Kuwait drone attack
+(Thursday afternoon, Kuwait time) and the ECB leadership pick, and
+the nor'easter's Thursday toll: record tides and 680,000 without power.
 """
 
 from pathlib import Path
@@ -116,10 +119,10 @@ def main():
     y += hf.size + 12
     lead_body = (
         "A powerful storm peaks on Thanksgiving itself along the US East "
-        "Coast: gusts to 60 mph, driving rain and major coastal flooding "
-        "from Georgia to Long Island. New Jersey declares a state of "
-        "emergency and the 100th Macy's parade - due today - is moved to "
-        "Saturday, a first in its history."
+        "Coast: gusts to 70 mph, record tides at Cape May topping Sandy, "
+        "and 680,000 homes without power from Georgia to New York. New "
+        "Jersey declares a state of emergency and the 100th Macy's parade "
+        "- due today - is moved to Saturday, a first in its history."
     )
     y = draw_wrapped(d, mx, y, lead_body, font(SANS, 20), cw, INK, 27)
     y += 12
@@ -152,29 +155,29 @@ def main():
           "tactical nuclear weapons deployed more widely, state media "
           "report on Thursday.")
     panel(d, col2_x, row2, col_w,
-          "MARKETS",
-          "Asia shares rebound after rout",
-          "Chip stocks lead a recovery a day after the KOSPI fell 6.2%: "
-          "the Nikkei closes up 0.9% at 57,499, the KOSPI up 0.3% at "
-          "4,711 and the Hang Seng up 1.2%. Wall Street is shut for "
-          "Thanksgiving.")
+          "KUWAIT",
+          "Two Italians killed in drone attack",
+          "Iranian drones strike an air-defence station in Kuwait on "
+          "Thursday, killing two Italian technicians working for "
+          "Rheinmetall. Kuwait and Italy blame Iran, which denies "
+          "any role.")
 
     # ---- Ticker ----------------------------------------------------
     band_y = 872
     d.rectangle([0, band_y, W, H], fill=BAND)
     d.text((mx, band_y + 12), "ALSO TODAY", font=font(SANS_BOLD, 16), fill=(255, 214, 90))
     ticker = (
-        "TAIWAN confident its 15% US tariff rate will hold  -  "
-        "HONG KONG marks one year since the Tai Po fire that killed 168  -  "
+        "TAIWAN confident its 15% US tariff will hold  -  "
+        "HONG KONG marks a year since the Tai Po fire (168 dead)  -  "
         "MUMBAI marks 18 years since the 26/11 attacks  -  "
-        "MYANMAR rejects the ICJ genocide ruling  -  "
-        "RUSSIA approves a 50 trillion ruble military budget  -  "
-        "BANK OF KOREA lifts its rate to 3.25%"
+        "RUSSIA approves a 50tn ruble military budget  -  "
+        "ECB picks Spain's de Cos to succeed Lagarde  -  "
+        "ASIA shares rebound: Nikkei +0.9%, KOSPI +0.3%"
     )
     ty = band_y + 38
     ty = draw_wrapped(d, mx, ty, ticker, font(SANS, 17), cw, (240, 238, 230), 23)
-    d.text((mx, band_y + 118), "Checked across Reuters, AP, The Telegraph, Sky News, "
-           "Straits Times and KCNA.", font=font(SANS, 13), fill=(170, 168, 158))
+    d.text((mx, band_y + 118), "Checked across Reuters, AP, CNN, Al Jazeera, The Telegraph, "
+           "Sky News, Straits Times and KCNA.", font=font(SANS, 13), fill=(170, 168, 158))
 
     out = Path(__file__).resolve().parent / "entry.png"
     img.save(out, format="PNG", optimize=True)
